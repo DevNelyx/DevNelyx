@@ -1,0 +1,50 @@
+# Configuration Netlify / Netlify-like static hosts
+
+# Le site est une SPA : toutes les routes (/works, /stellla, ...) doivent servir index.html.
+# C'est aussi le comportement du site d'origine, qui renvoie l'index avec un code 200
+# pour tout chemin inconnu (le code du site verifie meme le type MIME avant d'utiliser une video).
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/7z/*.mjs"
+  [headers.values]
+    Content-Type = "application/javascript"
+
+[[headers]]
+  for = "/bibliotheques/three/*.js"
+  [headers.values]
+    Content-Type = "application/javascript"
+
+[[headers]]
+  for = "/ressources/*.js"
+  [headers.values]
+    Content-Type = "application/javascript"
+
+[[headers]]
+  for = "/commun/*.glb"
+  [headers.values]
+    Content-Type = "model/gltf-binary"
+
+[[headers]]
+  for = "/ressources/*.woff2"
+  [headers.values]
+    Content-Type = "font/woff2"
+
+# Les vidéos de competences et la musique : evite le streaming sans optimisation.
+[[headers]]
+  for = "/7z/competences/*.mp4"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/sons/*.mp3"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/commun/*.glb"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

@@ -1,0 +1,1366 @@
+/* The site's sound intro stays in the HTML (its script also starts the music) but is never shown. */
+#sound-intro,
+#sound-hint {
+  display: none !important;
+}
+
+.AboutMe {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  padding: 90px 7vw 40px;
+  font-size: 16px;
+}
+
+/* Skills now live in the Works journey; this collapses the old Service section without removing what the site's scripts read. */
+.Service__content {
+  display: none !important;
+}
+
+[data-top_section="service_in"],
+[data-top_section="service"],
+.Service__scroll_item {
+  height: 0 !important;
+  min-height: 0 !important;
+}
+
+.AboutMe__item {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  padding: 0 !important;
+}
+
+/* The site's own 3D title only shows during the intro, so this keeps the word behind the section. */
+.AboutMe__bg {
+  position: absolute;
+  top: 26%;
+  left: 50%;
+  white-space: nowrap;
+  font: 900 15vw/1 'Arial Black', Arial, sans-serif;
+  color: #fff;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(1.15);
+  transition: opacity 1.2s ease, transform 1.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  pointer-events: none;
+}
+
+.AboutMe[data-in] .AboutMe__bg,
+.FAQ[data-in] .AboutMe__bg {
+  opacity: 0.16;
+  transform: translate(-50%, -50%);
+}
+
+/* Three letters instead of eight, so it needs a larger size to fill the screen the same way. */
+.FAQ .AboutMe__bg {
+  top: 50%;
+  z-index: -1;
+  font-size: 34vw;
+}
+
+.AboutMe__text,
+.AboutMe__stage {
+  position: relative;
+}
+
+.AboutMe__text > * {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.AboutMe[data-in] .AboutMe__text > * {
+  opacity: 1;
+  transform: none;
+}
+
+.AboutMe[data-in] .AboutMe__title { transition-delay: 0.15s; }
+.AboutMe[data-in] .AboutMe__bio { transition-delay: 0.3s; }
+.AboutMe[data-in] .AboutMe__tags { transition-delay: 0.45s; }
+
+.AboutMe__eyebrow {
+  margin-bottom: 14px;
+  font: 400 13px 'IBM Plex Mono', monospace;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.AboutMe__title {
+  margin-bottom: 20px;
+  font: 400 clamp(38px, 5.5vw, 76px) / 1.05 'IBM Plex Mono', monospace;
+  letter-spacing: 0.1em;
+}
+
+/* The outro Lottie scales to the larger screen side (slice); the solid 7 must follow it or it doubles the Lottie 7 on tall screens. */
+.TopPageOutro__screen_inner {
+  container-type: size;
+}
+
+.TopPageOutro__logo {
+  width: max(20.4cqw, 20.4cqh) !important;
+  translate: calc(-0.329 * (max(100cqw, 100cqh) - 100cqw)) 0;
+}
+
+.AboutMe__bio {
+  max-width: 44ch;
+  margin-bottom: 26px;
+  font-size: 16px;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.AboutMe__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.AboutMe__tags li {
+  padding: 7px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 999px;
+  font: 400 12px 'IBM Plex Mono', monospace;
+}
+
+/* Glowing dot before each tag, soft tones that stay quiet on the black and white site. */
+.AboutMe__tags li::before {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 8px;
+  border-radius: 50%;
+  vertical-align: 1px;
+  background: var(--dot, #8ef5c0);
+  box-shadow: 0 0 8px var(--dot, #8ef5c0);
+}
+
+.AboutMe__tags li:nth-child(2) { --dot: #8ecbf5; }
+.AboutMe__tags li:nth-child(3) { --dot: #c3a8f5; }
+
+.AboutMe:not([data-in]) .AboutMe__stage {
+  opacity: 0;
+}
+
+.AboutMe__stage {
+  position: relative;
+  transition: opacity 0.4s ease;
+  height: 100%;
+  min-height: 0;
+}
+
+.AboutMe__stage canvas {
+  /* Lets the guide lines fade out instead of stopping dead at the canvas edge. */
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at center, #000 70%, transparent);
+  mask-image: radial-gradient(ellipse 50% 50% at center, #000 70%, transparent);
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.FAQ {
+  isolation: isolate;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: min(640px, 100%);
+  margin: 0 auto;
+  pointer-events: auto;
+}
+
+.FAQ details {
+  padding: 16px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.FAQ summary {
+  cursor: pointer;
+  font: 400 15px 'IBM Plex Mono', monospace;
+}
+
+.FAQ details p {
+  margin-top: 10px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* Kept in the layout because the site's scripts still animate them. */
+[data-vision-title],
+.MissionVision__text_en {
+  visibility: hidden !important;
+}
+
+/* The site hides the menu from this section on; the FAQ keeps it, with the frame starting just below. */
+[data-current_section="stellla"] .Header__container {
+  transform: none !important;
+  opacity: 1 !important;
+}
+
+@media only screen and (min-width: 769px) {
+  .Stellla__frame_container {
+    top: 70px !important;
+    height: calc(100% - 70px) !important;
+  }
+}
+
+.Footer__legal .Footer__privacyLicense_link {
+  cursor: pointer;
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+.Legal {
+  position: fixed;
+  inset: 0;
+  width: min(720px, calc(100% - 32px));
+  max-height: min(80dvh, 720px);
+  margin: auto;
+  padding: 44px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: #050505;
+  color: rgba(255, 255, 255, 0.82);
+  font: 400 15px/1.7 'Noto Sans JP Variable', 'Noto Sans JP', sans-serif;
+}
+
+.Legal::backdrop {
+  background: rgba(0, 0, 0, 0.8);
+}
+
+.Legal h2 {
+  margin-bottom: 6px;
+  color: #fff;
+  font: 900 30px/1.15 'Arial Black', Arial, sans-serif;
+}
+
+.Legal h3 {
+  margin: 26px 0 6px;
+  color: #fff;
+  font: 400 14px 'IBM Plex Mono', monospace;
+  letter-spacing: 0.04em;
+}
+
+.Legal__date,
+.Legal code {
+  font: 400 12px 'IBM Plex Mono', monospace;
+}
+
+.Legal__date {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.Legal ul {
+  padding-left: 18px;
+}
+
+.Legal li {
+  list-style: disc;
+}
+
+.Legal a {
+  text-decoration: underline;
+}
+
+.Legal__close {
+  position: sticky;
+  top: 0;
+  float: right;
+  padding: 7px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 999px;
+  background: #050505;
+  color: #fff;
+  font: 400 12px 'IBM Plex Mono', monospace;
+}
+
+.Legal__close:hover {
+  background: #fff;
+  color: #000;
+}
+
+.Legal__close:focus-visible,
+.Footer__legal .Footer__privacyLicense_link:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+@media not screen and (min-width: 769px) {
+  .Legal {
+    padding: 24px 20px;
+  }
+
+  .Legal h2 {
+    font-size: 24px;
+  }
+}
+
+.Footer__legal {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 12px;
+  padding-right: 30px; /* same as the copyright below */
+}
+
+.Footer__top {
+  position: relative;
+}
+
+
+@media not screen and (min-width: 769px) {
+  .AboutMe {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    padding: 80px 20px 20px;
+  }
+
+  .AboutMe__title {
+    margin-bottom: 10px;
+  }
+
+  .AboutMe__bio {
+    margin-bottom: 14px;
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .AboutMe__bg,
+  .AboutMe__text > * {
+    transition: none;
+  }
+}
+
+/* The site only shows "scroll to explore" on mobile; PC gets the same vertical hint on the right. */
+@media only screen and (min-width: 769px) {
+  .KV__inner .KV__scrollText {
+    display: block;
+    left: auto;
+    right: 32px;
+    bottom: 40px;
+    transform: none;
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    font-size: 12px;
+  }
+}
+
+/* Apple Liquid Glass pills on the header: logo (left), menu (centre), sound toggle (right).
+   Chromium gets the real refraction (per-pill SVG filters set by contenu.js); other browsers a clear blur. */
+.Header__logo,
+.Header__nav,
+.SoundToggle__button,
+.LangToggle {
+  position: relative;
+  isolation: isolate;
+  background: rgba(255, 255, 255, 0.03);
+  -webkit-backdrop-filter: blur(3px) saturate(170%) brightness(1.08);
+  backdrop-filter: blur(3px) saturate(170%) brightness(1.08);
+  border-radius: 999px;
+  box-shadow:
+    inset 1px 1px 0.5px -0.5px rgba(255, 255, 255, 0.9),
+    inset -1px -1px 0.5px -0.5px rgba(255, 255, 255, 0.55),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.12),
+    inset 0 0 18px rgba(255, 255, 255, 0.08),
+    0 6px 24px rgba(0, 0, 0, 0.35);
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+
+/* Soft glint on the upper edge, like light catching the curved rim. */
+.Header__logo::after,
+.Header__nav::after,
+.SoundToggle__button::after,
+.LangToggle::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(120% 90% at 30% -20%, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0) 55%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Hover lights the glass up (brighter fill and rim) rather than zooming it: a zoom re-runs the refraction filter
+   on every frame and made the page stutter. */
+.Header__logo:hover,
+.Header__nav:hover,
+.SoundToggle__button:hover,
+.LangToggle:hover {
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow:
+    inset 1px 1px 0.5px -0.5px rgba(255, 255, 255, 1),
+    inset -1px -1px 0.5px -0.5px rgba(255, 255, 255, 0.7),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.2),
+    inset 0 0 22px rgba(255, 255, 255, 0.12),
+    0 6px 24px rgba(0, 0, 0, 0.35);
+}
+
+.Header__logo {
+  padding: 12px 24px;
+}
+
+.Header__nav {
+  pointer-events: auto;
+  padding: 14px 32px;
+}
+
+/* The logo and sound pills differ in width, so the menu is pinned to the true centre of the bar. */
+@media only screen and (min-width: 769px) {
+  .Header__nav {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+}
+
+.SoundToggle__button {
+  width: 48px;
+  height: 48px;
+}
+
+/* Mobile: a slimmer logo pill, kept level with the menu button. */
+@media not screen and (min-width: 769px) {
+  .Header__logo {
+    padding: 6px 14px;
+    margin-top: -8px;
+  }
+}
+
+/* The longer copyright line stays on one line on phones. */
+@media not screen and (min-width: 769px) {
+  .Footer__copyright {
+    font-size: 18px;
+  }
+}
+
+/* Mobile: the sound toggle shows next to the menu button, as on desktop. */
+@media not screen and (min-width: 769px) {
+  .Header__right_controls {
+    display: flex !important;
+    margin: -7px 44px 0 0;
+  }
+
+  .SoundToggle__button {
+    display: flex !important;
+    width: 38px;
+    height: 38px;
+    padding: 7px;
+  }
+}
+
+/* Mobile footer: everything centred. */
+@media not screen and (min-width: 769px) {
+  .Footer__top_links {
+    justify-content: center;
+    padding: 0;
+  }
+
+  .Footer__column {
+    align-items: center;
+  }
+
+
+  .Footer__privacyLicense {
+    justify-content: center;
+    padding: 0;
+  }
+
+  .Footer__copyright {
+    text-align: center;
+  }
+}
+
+/* ---------- Mobile header: sound toggle next to the menu button, every pill on one centre line ---------- */
+@media not screen and (min-width: 769px) {
+  header .Header__right_controls {
+    display: flex !important;
+    margin-right: 40px; /* the menu button sits 10px from the edge and is 30px wide */
+  }
+  header .SoundToggle__button {
+    display: flex !important;
+    width: 40px;
+    height: 40px;
+  }
+  .Header__logo {
+    display: flex;
+    align-items: center;
+    height: 40px;
+    padding: 0 16px;
+  }
+}
+
+/* ---------- Mobile footer: centred, evenly spaced ---------- */
+@media not screen and (min-width: 769px) {
+  .Footer__top {
+    align-items: center;
+    padding: 0 20px;
+  }
+  .Footer__top_links {
+    justify-content: center;
+    padding: 0;
+  }
+  .Footer__top_links .Footer__column {
+    align-items: center;
+    text-align: center;
+  }
+  .Footer__legal {
+    justify-content: center;
+    gap: 24px;
+    margin: 28px auto 0;
+  }
+  .Footer__copyright {
+    text-align: center;
+    padding: 0 20px;
+    margin-top: 22px;
+  }
+}
+
+@media not screen and (min-width: 769px) {
+  /* Lines the menu button up with the 40px logo and sound pills. */
+  .SideMenu__hamburger {
+    top: 28px;
+  }
+}
+
+/* ---------- Mobile menu button: a 40px Liquid Glass pill beside the sound one, visible on every section ---------- */
+@media not screen and (min-width: 769px) {
+  .SideMenu__hamburger {
+    top: 23px; /* same 43px centre line as the logo and sound pills */
+    right: 10px;
+    width: 40px;
+    height: 40px;
+    isolation: isolate;
+    background: rgba(255, 255, 255, 0.03);
+    -webkit-backdrop-filter: blur(3px) saturate(170%) brightness(1.08);
+    backdrop-filter: blur(3px) saturate(170%) brightness(1.08);
+    border-radius: 999px;
+    box-shadow:
+      inset 1px 1px 0.5px -0.5px rgba(255, 255, 255, 0.9),
+      inset -1px -1px 0.5px -0.5px rgba(255, 255, 255, 0.55),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.12),
+      inset 0 0 18px rgba(255, 255, 255, 0.08),
+      0 6px 24px rgba(0, 0, 0, 0.35);
+  }
+  .SideMenu__hamburger::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(120% 90% at 30% -20%, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0) 55%);
+    pointer-events: none;
+    z-index: -1;
+  }
+  /* 40px menu pill + 10px gap, like the gap between the other pills. */
+  header .Header__right_controls {
+    margin-right: 50px;
+  }
+  /* The original site hid the menu button on the FAQ; keep it there and on Contact too (phones only). */
+  [data-current_section=stellla] .HamburgerIcon__hamburger,
+  [data-current_section=footer] .HamburgerIcon__hamburger {
+    opacity: 1;
+  }
+}
+
+/* ---------- Mobile: header (logo + sound) stays on Contact, like on every other section ---------- */
+@media not screen and (min-width: 769px) {
+  [data-current_section=footer] .Header__container {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+  /* The original paints the sound bars black on Contact for the desktop's light footer; the phone footer is dark. */
+  [data-current_section=footer] .SoundToggle__button .SoundToggle__bar {
+    background-color: #fff;
+  }
+}
+
+
+/* FR/EN switch: a glass pill next to the sound toggle; the current language is bright. */
+.LangToggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 18px;
+  border: 0;
+  color: #fff;
+  font: 400 14px/1 'IBM Plex Mono', monospace;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.LangToggle span {
+  opacity: 0.4;
+  transition: opacity 0.3s ease, color 0.3s ease;
+}
+/* Black on the white sections, like the sound toggle (Contact is white on desktop only). */
+[data-current_section=mission] .LangToggle,
+[data-current_section=vision] .LangToggle,
+[data-current_section=vision_out] .LangToggle {
+  color: #000;
+}
+@media only screen and (min-width: 769px) {
+  [data-current_section=footer] .LangToggle {
+    color: #000;
+  }
+}
+.LangToggle[data-lang=fr] [data-l=fr],
+.LangToggle[data-lang=en] [data-l=en] {
+  opacity: 1;
+}
+@media not screen and (min-width: 769px) {
+  header .LangToggle {
+    height: 40px;
+    margin-right: -6px; /* the controls row has a 16px gap; 10px, like sound -> menu */
+    padding: 0 12px;
+    font-size: 13px;
+  }
+}
+
+/* FR/EN switch: full-screen slanted swipe in the site's style (white guide band, black grid panel, glass badge), driven by contenu.js. */
+.LangSwipe {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  overflow: hidden;
+  pointer-events: none;
+  visibility: hidden;
+}
+.LangSwipe.is-on {
+  visibility: visible;
+  pointer-events: auto; /* no clicks go through while the page changes */
+}
+.LangSwipe__strip {
+  position: absolute;
+  top: -10vh;
+  left: 0;
+  display: flex;
+  height: 120vh;
+  transform: translateX(calc(100vw + 45vh)) skewX(-15deg);
+}
+/* A solid white stroke and a thin parallel line, like the double guides of the 7. */
+.LangSwipe__band {
+  flex: none;
+  width: max(22vw, 160px);
+  background: linear-gradient(90deg, transparent 0 18%, rgba(255, 255, 255, 0.55) 18% 19%, transparent 19% 30%, #fff 30% 100%);
+}
+.LangSwipe__band:last-child {
+  transform: scaleX(-1);
+}
+.LangSwipe__panel {
+  flex: none;
+  width: calc(100vw + 90vh);
+  background: #000;
+}
+/* The site's grid and "+" marks, upright, shown while the screen is covered. */
+.LangSwipe__grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background:
+    radial-gradient(70% 60% at 50% 50%, transparent 30%, #000 100%),
+    linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px) center / 40px 40px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px) center / 40px 40px;
+}
+.LangSwipe__flag {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  opacity: 0;
+  transform: translate(-50%, -50%);
+}
+.LangSwipe__disc {
+  position: relative;
+  width: 88px;
+  height: 88px;
+  padding: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.04);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  box-shadow:
+    inset 1px 1px 0.5px -0.5px rgba(255, 255, 255, 0.9),
+    inset -1px -1px 0.5px -0.5px rgba(255, 255, 255, 0.55),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.14),
+    0 0 40px rgba(255, 255, 255, 0.08);
+}
+.LangSwipe__disc span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 50%;
+}
+.LangSwipe__flag[data-lang=fr] .LangSwipe__disc span {
+  background: linear-gradient(90deg, #0055a4 0 33.4%, #fff 33.4% 66.6%, #ef4135 66.6%);
+}
+.LangSwipe__disc svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* "+" marks at the corners of the badge, as around the site's frames. */
+.LangSwipe__disc::before,
+.LangSwipe__disc::after {
+  content: "+";
+  position: absolute;
+  left: -30px;
+  color: rgba(255, 255, 255, 0.6);
+  font: 300 18px/1 "IBM Plex Mono", monospace;
+  text-shadow: 137px 0 rgba(255, 255, 255, 0.6); /* the matching mark on the right */
+}
+.LangSwipe__disc::before {
+  top: -22px;
+}
+.LangSwipe__disc::after {
+  bottom: -22px;
+}
+.LangSwipe__label {
+  color: #fff;
+  font: 400 13px/1 "IBM Plex Mono", monospace;
+  letter-spacing: 0.3em;
+}
+
+/* Contact section: a full-screen step with its own look, a blueprint frame (grid, guide lines, "+" marks) around the glass card. */
+.ContactPage {
+  isolation: isolate;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden; /* the big word is wider than the screen on phones */
+  padding: 90px 20px 40px;
+}
+.ContactPage .ContactCard {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease 0.15s, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.15s;
+}
+.ContactPage[data-in] .ContactCard {
+  opacity: 1;
+  transform: none;
+}
+.ContactPage__grid {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  opacity: 0;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px) center / 48px 48px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px) center / 48px 48px;
+  -webkit-mask-image: radial-gradient(60% 55% at 50% 50%, #000 20%, transparent 100%);
+  mask-image: radial-gradient(60% 55% at 50% 50%, #000 20%, transparent 100%);
+  transition: opacity 1.2s ease;
+}
+.ContactPage__frame {
+  position: relative;
+}
+@media not screen and (min-width: 769px) {
+  .ContactPage__frame {
+    width: 100%;
+  }
+}
+/* Horizontal guides above and below the card, drawn from the centre outwards. */
+.ContactPage__line {
+  position: absolute;
+  left: 50%;
+  z-index: -1;
+  width: 200vw;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4) 35%, rgba(255, 255, 255, 0.4) 65%, transparent);
+  transform: translateX(-50%) scaleX(0);
+  transition: transform 1.2s cubic-bezier(0.65, 0, 0.2, 1);
+}
+.ContactPage__line--top {
+  top: -16px;
+}
+.ContactPage__line--bottom {
+  bottom: -16px;
+  transition-delay: 0.1s;
+}
+.ContactPage__cross {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  opacity: 0;
+  background:
+    linear-gradient(#fff, #fff) center / 100% 1px no-repeat,
+    linear-gradient(#fff, #fff) center / 1px 100% no-repeat;
+  transition: opacity 0.6s ease 0.6s;
+}
+.ContactPage__cross--tl { top: -23px; left: -7px; }
+.ContactPage__cross--tr { top: -23px; right: -7px; }
+.ContactPage__cross--bl { bottom: -23px; left: -7px; }
+.ContactPage__cross--br { bottom: -23px; right: -7px; }
+.ContactPage[data-in] .ContactPage__grid,
+.ContactPage[data-in] .ContactPage__cross {
+  opacity: 1;
+}
+.ContactPage[data-in] .ContactPage__line {
+  transform: translateX(-50%) scaleX(1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ContactPage__line {
+    transition: none;
+  }
+}
+
+/* Contact panel: a Liquid Glass card like the header pills (rim highlights, soft blur, top glint), pitch on the left, buttons on the right. */
+.ContactCard {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 1fr minmax(240px, 300px);
+  align-items: center;
+  gap: 36px;
+  width: clamp(560px, 58vw, 860px);
+  padding: 26px 34px;
+  border-radius: 26px;
+  background: rgba(255, 255, 255, 0.03);
+  -webkit-backdrop-filter: blur(6px) saturate(170%) brightness(1.08);
+  backdrop-filter: blur(6px) saturate(170%) brightness(1.08);
+  box-shadow:
+    inset 1px 1px 0.5px -0.5px rgba(255, 255, 255, 0.9),
+    inset -1px -1px 0.5px -0.5px rgba(255, 255, 255, 0.55),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.12),
+    inset 0 0 40px rgba(255, 255, 255, 0.05),
+    0 18px 50px rgba(0, 0, 0, 0.45);
+  text-align: left;
+}
+.ContactCard::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(90% 70% at 20% -20%, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0) 55%);
+  pointer-events: none;
+}
+.ContactCard__eyebrow {
+  margin-bottom: 10px;
+  color: rgba(255, 255, 255, 0.7);
+  font: 400 12px/1 'IBM Plex Mono', monospace;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+.ContactCard__title {
+  margin-bottom: 8px;
+  color: #fff;
+  font: 400 clamp(22px, 2.05vw, 30px)/1.15 'IBM Plex Mono', monospace;
+  letter-spacing: -0.01em;
+}
+.ContactCard__lead {
+  max-width: 46ch;
+  margin-bottom: 16px;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 14px;
+  line-height: 1.6;
+}
+/* Three key points in a row under a thin rule, like a spec sheet; they wrap cleanly on narrow screens. */
+.ContactCard__points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+.ContactCard__points li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255, 255, 255, 0.72);
+  font: 400 10.5px/1.2 'IBM Plex Mono', monospace;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+.ContactCard__points li::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
+}
+.ContactCard__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.ContactCard__button {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 52px;
+  padding: 0 22px;
+  border-radius: 999px;
+  font: 400 15px/1 'IBM Plex Mono', monospace;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.25s ease, box-shadow 0.25s ease;
+}
+button.ContactCard__button {
+  width: 100%;
+  border: 0;
+  cursor: pointer;
+  text-align: left;
+}
+.ContactCard__button svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+.ContactCard__button small {
+  margin-left: auto;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  opacity: 0.55;
+}
+.ContactCard__button small::after {
+  content: " ↗";
+}
+/* Main action: solid white, like the site's highlighted text. */
+.ContactCard__button--ticket {
+  background: #fff;
+  color: #000;
+  box-shadow: 0 8px 30px rgba(255, 255, 255, 0.18), inset 0 -2px 6px rgba(0, 0, 0, 0.12);
+}
+.ContactCard__button--ticket:hover {
+  box-shadow: 0 10px 40px rgba(255, 255, 255, 0.32), inset 0 -2px 6px rgba(0, 0, 0, 0.12);
+}
+/* Other actions: glass pills, like the header buttons. */
+.ContactCard__button--discord,
+.ContactCard__button--roblox {
+  background: rgba(255, 255, 255, 0.04);
+  color: #fff;
+  -webkit-backdrop-filter: blur(3px) saturate(170%) brightness(1.08);
+  backdrop-filter: blur(3px) saturate(170%) brightness(1.08);
+  box-shadow:
+    inset 1px 1px 0.5px -0.5px rgba(255, 255, 255, 0.9),
+    inset -1px -1px 0.5px -0.5px rgba(255, 255, 255, 0.55),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.14),
+    0 6px 24px rgba(0, 0, 0, 0.35);
+}
+.ContactCard__button--discord:hover,
+.ContactCard__button--roblox:hover {
+  background: rgba(255, 255, 255, 0.09);
+  box-shadow:
+    inset 1px 1px 0.5px -0.5px rgba(255, 255, 255, 1),
+    inset -1px -1px 0.5px -0.5px rgba(255, 255, 255, 0.7),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.22),
+    0 6px 24px rgba(0, 0, 0, 0.35);
+}
+.ContactCard__button--ticket:hover {
+  transform: translateY(-2px);
+}
+.ContactCard__button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+@media not screen and (min-width: 769px) {
+  .ContactCard__lead {
+    margin-inline: auto;
+  }
+  .ContactCard__points {
+    justify-content: center;
+  }
+  .ContactCard {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    width: 100%;
+    padding: 26px 22px;
+    border-radius: 22px;
+    text-align: center;
+  }
+  .ContactCard__lead {
+    margin-bottom: 14px;
+  }
+  .ContactCard__button {
+    height: 52px;
+  }
+}
+/* Short desktop screens: the card sits between the big logo and the copyright line. */
+@media only screen and (min-width: 769px) and (max-height: 820px) {
+  .ContactCard {
+    padding: 20px 30px;
+  }
+  .ContactCard__lead {
+    margin-bottom: 10px;
+  }
+  .ContactCard__button {
+    height: 46px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ContactCard__button {
+    transition: none;
+  }
+}
+
+/* Contact keeps the top bar, white on the dark page, whatever section the site's scripts think it is (they hide it near the end). */
+body[data-contact] .Header__container,
+[data-current_section=stellla] .Header__container {
+  transform: none !important;
+  opacity: 1 !important;
+}
+body[data-contact] .HamburgerIcon__hamburger,
+body[data-contact] .SideMenu__hamburger,
+[data-current_section=stellla] .HamburgerIcon__hamburger {
+  opacity: 1 !important;
+}
+body[data-contact] .Header__container,
+body[data-contact] .LangToggle,
+body[data-contact] .SoundToggle__button {
+  color: #fff;
+}
+body[data-contact] .SoundToggle__button .SoundToggle__bar,
+body[data-contact] .HamburgerIcon__hamburger .HamburgerIcon__line {
+  background-color: #fff;
+}
+
+/* Ticket form: a dark Liquid Glass dialog in the site's style (mono labels, thin rules, white main button). */
+.Ticket {
+  width: min(640px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  border: 0;
+  border-radius: 24px;
+  background: rgba(12, 12, 12, 0.72);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  backdrop-filter: blur(22px) saturate(160%);
+  box-shadow:
+    inset 1px 1px 0.5px -0.5px rgba(255, 255, 255, 0.85),
+    inset -1px -1px 0.5px -0.5px rgba(255, 255, 255, 0.45),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.12),
+    0 30px 80px rgba(0, 0, 0, 0.6);
+  color: #fff;
+  overscroll-behavior: contain;
+}
+.Ticket[open] {
+  animation: Ticket-in 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.Ticket.is-closing {
+  animation: Ticket-out 0.3s cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+.Ticket.is-closing::backdrop {
+  animation: Ticket-fade 0.3s ease forwards;
+}
+@keyframes Ticket-out {
+  to { opacity: 0; transform: translateY(18px) scale(0.97); filter: blur(4px); }
+}
+@keyframes Ticket-fade {
+  to { opacity: 0; }
+}
+.Ticket::backdrop {
+  background: rgba(0, 0, 0, 0.6);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+@keyframes Ticket-in {
+  from { opacity: 0; transform: translateY(16px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+.Ticket__head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 24px 26px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.Ticket__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+}
+.Ticket__icon svg {
+  display: block; /* no inline baseline gap: truly centred */
+  width: 22px;
+  height: 22px;
+}
+.Ticket__title {
+  font: 400 20px/1.2 'IBM Plex Mono', monospace;
+}
+.Ticket__sub {
+  margin-top: 4px;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 13px;
+}
+.Ticket__close {
+  position: relative;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  margin-left: auto;
+  border-radius: 50%;
+  color: transparent;
+  font-size: 0;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+  transition: background 0.2s ease;
+}
+.Ticket__close::before,
+.Ticket__close::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 14px;
+  height: 1.5px;
+  border-radius: 1px;
+  background: #fff;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+.Ticket__close::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+.Ticket__close:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+.Ticket__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  padding: 22px 26px;
+}
+.Ticket__field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.Ticket__field--wide {
+  grid-column: 1 / -1;
+}
+.Ticket__field > span {
+  color: rgba(255, 255, 255, 0.75);
+  font: 400 11px/1 'IBM Plex Mono', monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.Ticket b {
+  color: #fff;
+  font-weight: 400;
+}
+.Ticket input,
+.Ticket textarea,
+.Ticket__selectButton {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 0;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+  color: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+  outline: none;
+  user-select: text;
+  transition: box-shadow 0.2s ease, background 0.2s ease;
+}
+.Ticket textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+.Ticket input::placeholder,
+.Ticket textarea::placeholder {
+  color: rgba(255, 255, 255, 0.35);
+}
+.Ticket input:focus,
+.Ticket textarea:focus,
+.Ticket__selectButton[aria-expanded=true] {
+  background-color: rgba(255, 255, 255, 0.07);
+  box-shadow: inset 0 0 0 1px #fff;
+}
+.Ticket__select {
+  position: relative;
+}
+.Ticket__selectButton {
+  position: relative;
+  text-align: left;
+  cursor: pointer;
+}
+/* Chevron, turned over while the list is open. */
+.Ticket__selectButton::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 16px;
+  width: 7px;
+  height: 7px;
+  border-right: 1px solid #fff;
+  border-bottom: 1px solid #fff;
+  transform: translateY(-70%) rotate(45deg);
+  transition: transform 0.25s ease;
+}
+.Ticket__selectButton[aria-expanded=true]::after {
+  transform: translateY(-20%) rotate(-135deg);
+}
+.Ticket__options {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  z-index: 2;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border-radius: 14px;
+  background: rgba(18, 18, 18, 0.92);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+  box-shadow:
+    inset 1px 1px 0.5px -0.5px rgba(255, 255, 255, 0.8),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.14),
+    0 16px 40px rgba(0, 0, 0, 0.6);
+  outline: none;
+  animation: Ticket-list 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.Ticket__options[hidden] {
+  display: none;
+}
+@keyframes Ticket-list {
+  from { opacity: 0; transform: translateY(-6px); }
+}
+.Ticket__options li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  color: rgba(255, 255, 255, 0.8);
+  font: 400 13px/1.2 'IBM Plex Mono', monospace;
+  cursor: pointer;
+}
+/* A small dot marks the chosen type, like the site's markers. */
+.Ticket__options li::before {
+  content: "";
+  flex: none;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: transparent;
+}
+.Ticket__options li[aria-selected=true] {
+  color: #fff;
+}
+.Ticket__options li[aria-selected=true]::before {
+  background: #fff;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.7);
+}
+.Ticket__options li.is-active {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+.Ticket__trap {
+  position: absolute;
+  left: -9999px;
+}
+.Ticket__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 26px 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+.Ticket__status {
+  flex-basis: 100%;
+  font: 400 12px/1.5 'IBM Plex Mono', monospace;
+}
+.Ticket__status:empty {
+  display: none;
+}
+.Ticket__status[data-state=ok] {
+  color: #9ff0c2;
+}
+.Ticket__status[data-state=error] {
+  color: #ff9a9a;
+}
+.Ticket__required {
+  margin-right: auto;
+  color: rgba(255, 255, 255, 0.5);
+  font: 400 11px/1 'IBM Plex Mono', monospace;
+}
+.Ticket__cancel,
+.Ticket__send {
+  height: 46px;
+  padding: 0 22px;
+  border-radius: 999px;
+  font: 400 14px/1 'IBM Plex Mono', monospace;
+  transition: background 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+.Ticket__cancel {
+  color: #fff;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+}
+.Ticket__cancel:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+.Ticket__send {
+  background: #fff;
+  color: #000;
+  box-shadow: 0 8px 30px rgba(255, 255, 255, 0.18);
+}
+.Ticket__send:hover {
+  box-shadow: 0 10px 40px rgba(255, 255, 255, 0.32);
+}
+.Ticket__send:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+.Ticket :focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+@media not screen and (min-width: 769px) {
+  .Ticket__head {
+    padding: 20px 18px 16px;
+  }
+  .Ticket__grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 18px;
+  }
+  .Ticket__foot {
+    padding: 16px 18px 18px;
+  }
+  .Ticket__required {
+    flex-basis: 100%;
+  }
+  .Ticket__cancel,
+  .Ticket__send {
+    flex: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .Ticket[open],
+  .Ticket__options {
+    animation: none;
+  }
+}
